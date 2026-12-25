@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#171A1C" />
+  <title>ALBAREE</title>
+  <meta name="description" content="" />
+  <meta property="og:title" content="ALBAREE" />
+  <meta property="og:image" content="https://lumoriuriya.github.io/AlbareePOC/img/og.jpg" />
+  <script src="lang.js?v=1"></script>
+  <link rel="preload" as="image" href="img/hero-1920.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
+  <link rel="preload" as="image" href="img/hero-m720.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="fonts/fonts.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip"></a>
+
+  <header class="hdr" id="hdr">
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" data-ta="aria-label:menu"><b aria-hidden="true"><i></i><i></i></b><span data-t="menu" aria-hidden="true"></span></button>
+    <a class="mark" href="#main" lang="en" dir="ltr">ALBAREE</a>
+    <nav class="nav" id="nav" data-ta="aria-label:mainNav">
+      <a href="#seats" data-t="navSeats"></a>
+      <a href="#ceremony" data-t="navCer"></a>
+      <a href="#dinner" data-t="navDin"></a>
+      <a href="#night" data-t="navNight"></a>
+      <a href="#evening" data-t="cta"></a>
+      <a class="small" href="admin.html" data-t="signin"></a>
+    </nav>
+    <div class="hdr-end">
+      <label class="sr-only" for="langTop" data-t="langLabel"></label>
+      <select class="lang" id="langTop"></select>
+      <a class="signin" href="admin.html" data-t="signin"></a>
+      <a class="btn" href="#evening" data-t="cta"></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="h1">
+      <div class="ph" role="img" data-ta="aria-label:aHero">
+        <video data-vp data-q="(max-aspect-ratio: 1/1)" data-poster-d="img/hero-1920.webp" data-poster-m="img/hero-m720.webp" muted loop playsinline autoplay preload="auto" poster="img/hero-1920.webp" aria-hidden="true" tabindex="-1" width="2560" height="1440"><source media="(max-aspect-ratio: 1/1)" src="video/hero-m.mp4?v=1" type="video/mp4" /><source src="video/hero-d-av1.mp4?v=1" type="video/mp4; codecs=&quot;av01.0.12M.08&quot;" /><source src="video/hero-d.mp4?v=1" type="video/mp4" /></video><script>(function(v){if(matchMedia("(max-aspect-ratio: 1/1)").matches)v.poster=v.dataset.posterM;if(document.documentElement.dataset.motion==="off"){v.removeAttribute("autoplay");v.autoplay=false;v.preload="none";}})(document.currentScript.previousElementSibling);</script>
+      </div>
+      <h1 id="h1" data-t="h1"></h1>
+    </section>
+
+    <section class="say">
+      <p class="say-p" data-t="say"></p>
+      <ul><li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li></ul>
+    </section>
+
+    <!-- CHOOSE A TABLE: the hall from above; a place opens the view of the chuppah from that seat -->
+    <section class="seats" id="seats" aria-labelledby="hSeats">
+      <div class="head"><h2 id="hSeats" tabindex="-1" data-t="seatsH"></h2><p data-t="seatsP"></p></div>
+      <div class="plan" id="plan">
+        <picture><source media="(max-width: 760px)" srcset="img/plan-m720.webp 720w, img/plan-m1215.webp 1215w, img/plan-m2160.webp 2160w" sizes="100vw" /><img class="plan-i" src="img/plan-1920.webp" srcset="img/plan-1920.webp 1920w, img/plan-3840.webp 3840w" sizes="100vw" data-ta="alt:aPlan" alt="" width="3840" height="2160" loading="lazy" decoding="async" /></picture>
+        <ul id="marks"></ul>
+      </div>
+      <ol class="places" id="places"></ol>
+    </section>
+
+    <section class="vw" id="view" aria-labelledby="hVw">
+      <div class="vw-pics" id="vwPics"></div>
+      <div class="vw-t" aria-live="polite"><p id="vwK"></p><h2 id="hVw" tabindex="-1"></h2></div>
+      <div class="vw-b">
+        <div class="vw-f" id="vwF" role="group" data-ta="aria-label:vwOther"></div>
+        <a class="btn" href="#evening" id="vwAsk" data-t="askSeat"></a>
+      </div>
+    </section>
+
+    <section class="cer" id="ceremony" aria-labelledby="hCer">
+      <figure><img src="img/chuppah-1920.webp" srcset="img/chuppah-1920.webp 1920w, img/chuppah-3840.webp 3840w" sizes="(max-width: 899px) 220vw, 110vw" data-ta="alt:aCer" alt="" width="3840" height="2160" loading="lazy" decoding="async" /></figure>
+      <div class="txt"><h2 id="hCer" data-t="cerH"></h2><p data-t="cerP"></p></div>
+    </section>
+
+    <section class="din" id="dinner" aria-labelledby="hDin">
+      <figure class="din-a" role="img" data-ta="aria-label:aTable"><video data-vp data-poster-d="img/table-1920.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1920" height="1080"><source src="video/table.mp4?v=1" type="video/mp4" /></video></figure>
+      <div class="din-t"><h2 id="hDin" data-t="dinH"></h2><p data-t="dinP"></p></div>
+      <figure class="din-b"><img src="img/course-1920.webp" srcset="img/course-1920.webp 1920w, img/course-3840.webp 3840w" sizes="(max-width: 899px) 200vw, 74vw" data-ta="alt:aCourse" alt="" width="3840" height="2160" loading="lazy" decoding="async" /><figcaption data-t="courseP"></figcaption></figure>
+    </section>
+
+    <section class="nite" id="night" aria-labelledby="hNight">
+      <div class="ph" role="img" data-ta="aria-label:aNight"><video data-vp data-poster-d="img/night-1920.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1920" height="1080"><source src="video/night.mp4?v=1" type="video/mp4" /></video></div>
+      <div class="nite-t"><h2 id="hNight" data-t="nightH"></h2><p data-t="nightP"></p></div>
+    </section>
+
+    <!-- CHOOSE AN EVENING: the calendar shows which evenings are taken, then the request -->
+    <section class="eve" id="evening" aria-labelledby="hEve">
+      <div class="head"><h2 id="hEve" data-t="eveH"></h2><p data-t="eveP"></p></div>
+      <div class="eve-g">
+        <div class="cal" id="cal">
+          <div class="cal-h"><button type="button" id="calP" data-ta="aria-label:calPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg></button><h3 id="calM" aria-live="polite"></h3><button type="button" id="calN" data-ta="aria-label:calNext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" /></svg></button></div>
+          <table aria-labelledby="calM"><thead><tr id="calW"></tr></thead><tbody id="calB"></tbody></table>
+          <p class="cal-k" data-t="calKey"></p>
+        </div>
+        <form class="form" id="form" novalidate>
+          <dl class="pickd" aria-live="polite">
+            <div><dt data-t="pDate"></dt><dd id="pDate"></dd></div>
+            <div><dt data-t="pSeat"></dt><dd id="pSeat"></dd></div>
+          </dl>
+          <div class="f"><label for="fName" data-t="fName"></label><input id="fName" name="name" autocomplete="name" required maxlength="120" aria-describedby="eName" /><p class="err" id="eName"></p></div>
+          <div class="f half"><label for="fEmail" data-t="fEmail"></label><input id="fEmail" name="email" type="email" autocomplete="email" required maxlength="200" dir="ltr" aria-describedby="eEmail" /><p class="err" id="eEmail"></p></div>
+          <div class="f half"><label for="fGuests" data-t="fGuests"></label><input id="fGuests" name="guests" type="number" inputmode="numeric" min="20" max="320" aria-describedby="eGuests" /><p class="err" id="eGuests"></p></div>
+          <div class="f"><label for="fMsg" data-t="fMsg"></label><textarea id="fMsg" name="message" rows="3" maxlength="1800"></textarea></div>
+          <div class="f check"><input id="fConsent" name="consent" type="checkbox" required aria-describedby="eConsent" /><label for="fConsent" id="consentLabel"></label><p class="err" id="eConsent"></p></div>
+          <button class="btn ink" id="fSend" type="submit" data-t="fSend"></button>
+          <p class="status" id="fStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <p class="mark" lang="en" dir="ltr">ALBAREE</p>
+    <p data-t="ftDemo"></p>
+    <ul>
+      <li><a href="accessibility.html" data-t="a11yLink"></a></li>
+      <li><a href="privacy.html" data-t="privLink"></a></li>
+      <li><a href="admin.html" data-t="signin"></a></li>
+      <li><button id="motionBtn" type="button"></button></li>
+      <li><label class="sr-only" for="langFoot" data-t="langLabel"></label><select class="lang" id="langFoot"></select></li>
+    </ul>
+  </footer>
+
+  <script src="data.js?v=1"></script>
+  <script src="i18n.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+  <script src="vplay.js?v=1"></script>
+</body>
+</html>
