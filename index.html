@@ -10,12 +10,10 @@
   <meta name="description" content="" />
   <meta property="og:title" content="ALBAREE" />
   <meta property="og:image" content="https://lumoriuriya.github.io/AlbareePOC/img/og.jpg" />
-  <script src="lang.js?v=1"></script>
-  <link rel="preload" as="image" href="img/hero-1920.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
-  <link rel="preload" as="image" href="img/hero-m720.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
+  <script src="lang.js?v=3"></script>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="fonts/fonts.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="fonts/fonts.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip"></a>
@@ -42,7 +40,7 @@
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="h1">
       <div class="ph" role="img" data-ta="aria-label:aHero">
-        <video data-vp data-q="(max-aspect-ratio: 1/1)" data-poster-d="img/hero-1920.webp" data-poster-m="img/hero-m720.webp" muted loop playsinline autoplay preload="auto" poster="img/hero-1920.webp" aria-hidden="true" tabindex="-1" width="2560" height="1440"><source media="(max-aspect-ratio: 1/1)" src="video/hero-m.mp4?v=1" type="video/mp4" /><source src="video/hero-d-av1.mp4?v=1" type="video/mp4; codecs=&quot;av01.0.12M.08&quot;" /><source src="video/hero-d.mp4?v=1" type="video/mp4" /></video><script>(function(v){if(matchMedia("(max-aspect-ratio: 1/1)").matches)v.poster=v.dataset.posterM;if(document.documentElement.dataset.motion==="off"){v.removeAttribute("autoplay");v.autoplay=false;v.preload="none";}})(document.currentScript.previousElementSibling);</script>
+        <video data-vp data-q="(max-aspect-ratio: 1/1)" data-poster-d="img/hero-1920.webp" data-poster-m="img/hero-m1215.webp" muted loop playsinline autoplay preload="auto" data-poster-x="img/hero-3840.webp" aria-hidden="true" tabindex="-1" width="2560" height="1440"><source media="(max-aspect-ratio: 1/1)" src="video/hero-m.mp4?v=3" type="video/mp4" /><source src="video/hero-d-av1.mp4?v=3" type="video/mp4; codecs=&quot;av01.0.12M.08&quot;" /><source src="video/hero-d.mp4?v=3" type="video/mp4" /></video><script>(function(v){v.poster=matchMedia("(max-aspect-ratio: 1/1)").matches?v.dataset.posterM:innerWidth*devicePixelRatio>2000?v.dataset.posterX:v.dataset.posterD;if(document.documentElement.dataset.motion==="off"){v.removeAttribute("autoplay");v.autoplay=false;v.preload="none";}})(document.currentScript.previousElementSibling);</script>
       </div>
       <h1 id="h1" data-t="h1"></h1>
     </section>
@@ -77,13 +75,13 @@
     </section>
 
     <section class="din" id="dinner" aria-labelledby="hDin">
-      <figure class="din-a" role="img" data-ta="aria-label:aTable"><video data-vp data-poster-d="img/table-1920.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1920" height="1080"><source src="video/table.mp4?v=1" type="video/mp4" /></video></figure>
+      <figure class="din-a" role="img" data-ta="aria-label:aTable"><video data-vp data-poster-d="img/table-1920.webp" data-poster-x="img/table-3840.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1920" height="1080"><source src="video/table-av1.mp4?v=3" media="(min-width: 900px)" type="video/mp4; codecs=&quot;av01.0.12M.08&quot;" /><source src="video/table.mp4?v=3" type="video/mp4" /></video></figure>
       <div class="din-t"><h2 id="hDin" data-t="dinH"></h2><p data-t="dinP"></p></div>
       <figure class="din-b"><img src="img/course-1920.webp" srcset="img/course-1920.webp 1920w, img/course-3840.webp 3840w" sizes="(max-width: 899px) 200vw, 74vw" data-ta="alt:aCourse" alt="" width="3840" height="2160" loading="lazy" decoding="async" /><figcaption data-t="courseP"></figcaption></figure>
     </section>
 
     <section class="nite" id="night" aria-labelledby="hNight">
-      <div class="ph" role="img" data-ta="aria-label:aNight"><video data-vp data-poster-d="img/night-1920.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1920" height="1080"><source src="video/night.mp4?v=1" type="video/mp4" /></video></div>
+      <div class="ph" role="img" data-ta="aria-label:aNight"><video data-vp data-poster-d="img/night-1920.webp" data-poster-x="img/night-3840.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1920" height="1080"><source src="video/night-av1.mp4?v=3" media="(min-width: 900px)" type="video/mp4; codecs=&quot;av01.0.12M.08&quot;" /><source src="video/night.mp4?v=3" type="video/mp4" /></video></div>
       <div class="nite-t"><h2 id="hNight" data-t="nightH"></h2><p data-t="nightP"></p></div>
     </section>
 
@@ -106,6 +104,7 @@
           <div class="f half"><label for="fGuests" data-t="fGuests"></label><input id="fGuests" name="guests" type="number" inputmode="numeric" min="20" max="320" aria-describedby="eGuests" /><p class="err" id="eGuests"></p></div>
           <div class="f"><label for="fMsg" data-t="fMsg"></label><textarea id="fMsg" name="message" rows="3" maxlength="1800"></textarea></div>
           <div class="f check"><input id="fConsent" name="consent" type="checkbox" required aria-describedby="eConsent" /><label for="fConsent" id="consentLabel"></label><p class="err" id="eConsent"></p></div>
+          <p class="f demo" data-t="formDemo"></p>
           <button class="btn ink" id="fSend" type="submit" data-t="fSend"></button>
           <p class="status" id="fStatus" role="status"></p>
         </form>
@@ -125,9 +124,9 @@
     </ul>
   </footer>
 
-  <script src="data.js?v=1"></script>
-  <script src="i18n.js?v=1"></script>
-  <script src="app.js?v=1"></script>
-  <script src="vplay.js?v=1"></script>
+  <script src="data.js?v=3"></script>
+  <script src="i18n.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+  <script src="vplay.js?v=3"></script>
 </body>
 </html>

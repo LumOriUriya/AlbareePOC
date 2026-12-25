@@ -12,6 +12,7 @@
   const solid = () => { const r = $("view").getBoundingClientRect(); hdr.classList.toggle("solid", scrollY > innerHeight * 0.6 && !(r.top < 30 && r.bottom > 160)); };
   addEventListener("scroll", solid, { passive: true }); solid();
   const inerts = [$("main"), document.querySelector(".ftr")];
+  const freeze = (on) => [hdr, ...inerts].forEach((x) => (x.inert = on));
   function menu(on) {
     nav.classList.toggle("on", on); hdr.classList.toggle("open", on); burger.setAttribute("aria-expanded", String(on));
     burger.setAttribute("aria-label", t(on ? "close" : "menu")); burger.querySelector("span").textContent = t(on ? "close" : "menu");
@@ -27,10 +28,10 @@
   // ---------- the plan: four places, each opens its own view of the chuppah ----------
   let places = window.PLACES.slice(), cur = "", picked = "";
   const pics = $("vwPics"), list = () => places.filter((p) => window.SPOTS[p.place_key]);
-  const src = (k) => `<picture data-key="${k}"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/v-${k}-m720.webp 720w, img/v-${k}-m1215.webp 1215w" sizes="100vw" /><img data-src="img/v-${k}-1920.webp" data-srcset="img/v-${k}-1920.webp 1920w, img/v-${k}-3840.webp 3840w" sizes="100vw" alt="" width="3840" height="2160" decoding="async" /></picture>`;
+  const src = (k) => `<picture data-key="${k}"><source media="(max-aspect-ratio: 1/1)" data-srcset="img/v-${k}-m720.webp 720w, img/v-${k}-m1215.webp 1215w" sizes="100vw" /><img data-src="img/v-${k}-1920.webp" data-srcset="img/v-${k}-1920.webp 1920w, img/v-${k}-3840.webp 3840w" sizes="100vw" alt="${esc(t("vwK", { z: t("kz_" + k) }))}: ${esc(t("v_" + k))}" width="3840" height="2160" decoding="async" /></picture>`;
   function draw() {
     const L = list();
-    $("marks").innerHTML = L.map((p, i) => { const s = window.SPOTS[p.place_key]; return `<li style="--x:${s[0]}%;--y:${s[1]}%;--mx:${s[2]}%;--my:${s[3]}%"><button type="button" data-key="${p.place_key}" aria-label="${esc(t("openSeat", { z: t("z_" + p.place_key) }))}">${nf.format(i + 1)}</button></li>`; }).join("");
+    $("marks").innerHTML = L.map((p, i) => { const s = window.SPOTS[p.place_key]; return `<li style="--x:${s[0]}%;--y:${s[1]}%;--mx:${s[2]}%;--my:${s[3]}%"><button type="button" data-key="${p.place_key}" aria-label="${nf.format(i + 1)}. ${esc(t("openSeat", { z: t("z_" + p.place_key) }))}">${nf.format(i + 1)}</button></li>`; }).join("");
     $("places").innerHTML = L.map((p, i) => `<li><button type="button" data-key="${p.place_key}"><span class="n" aria-hidden="true">${nf.format(i + 1)}</span><span class="t">${esc(t("z_" + p.place_key))}</span><span class="d">${esc(t("d_" + p.place_key))}<br />${esc(t("seatsN", { n: nf.format(p.seats) }))}</span></button></li>`).join("");
     if (!pics.children.length) pics.innerHTML = L.map((p) => src(p.place_key)).join("");
     $("vwF").innerHTML = L.map((p) => `<button type="button" data-key="${p.place_key}" aria-pressed="false">${esc(t("z_" + p.place_key))}</button>`).join("");
@@ -61,7 +62,7 @@
   async function fly(k) {
     if (flying) return; flying = true; ready = true; seat(k);
     const im = show(k), vw = $("view");
-    const land = () => { scrollTo({ top: scrollY + vw.getBoundingClientRect().top, behavior: "instant" }); $("hVw").focus({ preventScroll: true }); };
+    const land = () => { freeze(false); scrollTo({ top: scrollY + vw.getBoundingClientRect().top, behavior: "instant" }); $("hVw").focus({ preventScroll: true }); };
     if (calm()) { land(); flying = false; return; }
     const base = $("plan").querySelector("img"), r = base.getBoundingClientRect(), b = $("marks").querySelector(`[data-key="${k}"]`).parentNode.getBoundingClientRect();
     const ox = b.left - r.left, oy = b.top - r.top, S = Math.max(3, innerHeight / r.height * 2.4);
@@ -71,7 +72,7 @@
     const ov = document.createElement("div"); ov.className = "fly"; ov.setAttribute("aria-hidden", "true");
     const a = document.createElement("img"); a.alt = ""; a.src = base.currentSrc;
     Object.assign(a.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px", transformOrigin: `${ox}px ${oy}px` });
-    ov.append(a); document.body.append(ov);
+    ov.append(a); document.body.append(ov); freeze(true);
     await a.decode().catch(() => {});
     ov.animate([{ backgroundColor: "transparent" }, { backgroundColor: "#14191F" }], { duration: 500, fill: "both" });
     const z = a.animate([{ transform: "none" }, { transform: `translate(${dx}px,${dy}px) scale(${S})` }], { duration: 2000, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" });
@@ -132,14 +133,14 @@
     const errs = [
       bad($("fName"), "eName", name ? "" : t("fReq")),
       bad($("fEmail"), "eEmail", !email ? t("fReq") : /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? "" : t("fBadEmail")),
-      bad($("fGuests"), "eGuests", g && !(Number.isInteger(gn) && gn >= 20 && gn <= 320) ? t("fBadGuests") : ""),
+      bad($("fGuests"), "eGuests", $("fGuests").validity.badInput || (g && !(Number.isInteger(gn) && gn >= 20 && gn <= 320)) ? t("fBadGuests") : ""),
       bad($("fConsent"), "eConsent", $("fConsent").checked ? "" : t("fNeedConsent")),
     ];
     if (errs.includes(true)) { form.querySelector('[aria-invalid="true"]').focus(); return; }
     const btn = $("fSend"); btn.disabled = true; btn.textContent = t("fSending");
     try {
       const r = await fetch(`${DB.url}/rest/v1/leads`, {
-        method: "POST",
+        method: "POST", signal: AbortSignal.timeout(15000),
         headers: { apikey: DB.key, Authorization: "Bearer " + DB.key, "Content-Profile": DB.schema, "Content-Type": "application/json", Prefer: "return=minimal" },
         body: JSON.stringify({ name, email, evening: day || null, place: picked || null, guests: g ? gn : null, message: $("fMsg").value.trim() || null, consent: true, lang: I.lang }),
       });

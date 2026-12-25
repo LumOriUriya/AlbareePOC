@@ -59,13 +59,13 @@
     $("leadsNote").textContent = data.length ? `${data.length} בקשות, החדשות למעלה.` : "אין עדיין בקשות.";
     $("leadsBody").innerHTML = data.map((r) => `<tr>
       <td><bdi>${new Date(r.created_at).toLocaleString("he-IL")}</bdi></td><td>${esc(r.name)}</td>
-      <td><a href="mailto:${esc(r.email)}" dir="ltr">${esc(r.email)}</a></td><td>${esc(day(r.evening))}</td><td>${esc(NAME[r.place] || "")}</td><td>${esc(r.guests ?? "")}</td>
+      <td><a href="mailto:${encodeURIComponent(r.email).replace("%40", "@")}" dir="ltr">${esc(r.email)}</a></td><td>${esc(day(r.evening))}</td><td>${esc(NAME[r.place] || "")}</td><td>${esc(r.guests ?? "")}</td>
       <td class="msgcell">${esc(r.message || "")}</td><td>${esc(r.lang || "")}</td>
-      <td>${r.evening ? `<button class="btn btn-line sm" type="button" data-take="${esc(r.evening)}" data-who="${esc(r.name)}">סימון הערב כתפוס</button> ` : ""}<button class="btn btn-danger sm" type="button" data-id="${r.id}">מחיקה<span class="sr"> של הבקשה מ${esc(r.name)}</span></button></td></tr>`).join("");
+      <td>${r.evening ? `<button class="btn btn-line sm" type="button" data-take="${esc(r.evening)}">סימון הערב כתפוס</button> ` : ""}<button class="btn btn-danger sm" type="button" data-id="${r.id}">מחיקה<span class="sr"> של הבקשה מ${esc(r.name)}</span></button></td></tr>`).join("");
   }
   $("leadsBody").onclick = async (e) => {
     const k = e.target.closest("button[data-take]");
-    if (k) { const { error } = await T("taken").upsert({ day: k.dataset.take, note: k.dataset.who }); toast(error ? error.message : "הערב סומן כתפוס"); return; }
+    if (k) { const { error } = await T("taken").upsert({ day: k.dataset.take, note: "מבקשה באתר" }); toast(error ? error.message : "הערב סומן כתפוס"); return; }
     const b = e.target.closest("button[data-id]"); if (!b || !confirm("למחוק את הבקשה?")) return;
     const { error } = await T("leads").delete().eq("id", +b.dataset.id);
     if (error) toast(error.message); else { toast("נמחק"); loadLeads(); }
@@ -81,6 +81,7 @@
   $("placesBody").onclick = async (e) => {
     const b = e.target.closest("button[data-key]"); if (!b) return;
     const seats = Math.round(+b.closest("tr").querySelector("input").value);
+    if (!(seats >= 1 && seats <= 2000)) { toast("צריך מספר בין 1 ל־2000."); return; }
     const { error } = await T("places").update({ seats, updated_at: new Date().toISOString() }).eq("place_key", b.dataset.key);
     toast(error ? error.message : "נשמר. מופיע באתר.");
   };

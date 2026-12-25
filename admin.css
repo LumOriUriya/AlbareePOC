@@ -27,7 +27,7 @@ body { margin: 0; background: var(--ink); color: var(--text); font: 400 16px/1.6
 .top-end { display: flex; gap: 18px; }
 .wrap { width: min(1200px, 92vw); margin: 0 auto; padding: 32px 0 80px; }
 .wrap h2 { font: 400 32px "Bellefair", serif; margin: 0 0 6px; }
-.table-wrap { overflow-x: auto; margin-top: 20px; }
+.table-wrap { position: relative; overflow-x: auto; margin-top: 20px; }
 .tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
 .tbl th { text-align: start; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--line); padding: 10px 8px; white-space: nowrap; }
 .tbl td { border-bottom: 1px solid var(--line); padding: 12px 8px; vertical-align: top; }

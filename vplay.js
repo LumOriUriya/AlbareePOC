@@ -10,7 +10,7 @@
   const vids = Array.prototype.slice.call(document.querySelectorAll("video[data-vp]"));
   vids.forEach((v) => {
     const m = v.dataset.q && matchMedia(v.dataset.q).matches;
-    const p = m && v.dataset.posterM ? v.dataset.posterM : v.dataset.posterD;
+    const p = m && v.dataset.posterM ? v.dataset.posterM : v.dataset.posterX && innerWidth * devicePixelRatio > 2000 ? v.dataset.posterX : v.dataset.posterD;
     if (p && v.getAttribute("poster") !== p) v.setAttribute("poster", p);
     v.muted = true; v.defaultMuted = true;
   });

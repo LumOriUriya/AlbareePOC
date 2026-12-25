@@ -11,7 +11,7 @@ window.SITE = { email: "accessibility@example.com", a11yChecked: "2026-12-25", s
 window.isPlaceholder = (s) => !s || /example|sample|placeholder|test@|הדוגמה|примерн|المثال/i.test(String(s));
 
 // Where each place sits on the plan photo: x, y on the wide plan; mx, my on the upright phone plan. Texts are in i18n.js.
-window.SPOTS = { head: [9.6, 53, 53, 90.4], water: [48, 36.5, 36.5, 52], garden: [7, 88, 88, 93], terrace: [5, 27, 21, 95] };
+window.SPOTS = { head: [11, 53, 53, 87.5], water: [48, 36.5, 36.5, 52], garden: [3.6, 50, 50, 96], terrace: [5, 27, 21, 94] };
 
 // Fallbacks (the site works before setup.sql is run; the same rows are its seed)
 window.PLACES = [
